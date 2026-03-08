@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerador de Keys - Magnata</title>
+    <style>
+        body { background: #000; color: #fff; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .gen-container { width: 350px; border: 2px solid #fff; padding: 25px; border-radius: 15px; text-align: center; }
+        h2 { border-bottom: 1px solid #fff; padding-bottom: 10px; }
+        input { width: 100%; padding: 12px; margin: 10px 0; background: #000; border: 1px solid #fff; color: #fff; border-radius: 8px; box-sizing: border-box; }
+        .btn-gen { width: 100%; padding: 12px; background: #ffcc00; color: #000; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        .btn-random { background: #333; color: #fff; font-size: 11px; padding: 5px; border-radius: 5px; cursor: pointer; display: inline-block; margin-bottom: 10px; }
+        .result { margin-top: 15px; padding: 10px; border: 1px dashed #fff; font-family: monospace; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="gen-container">
+    <h2>GERADOR DE KEYS</h2>
+    <input type="text" id="userName" placeholder="Nome do Usuário">
+    
+    <div class="btn-random" onclick="generateRandom()">Gerar Key Aleatória</div>
+    <input type="text" id="keyField" placeholder="Digite ou Gere a Key">
+    
+    <button class="btn-gen" onclick="saveAndCopy()">GERAR E VALIDAR</button>
+    
+    <div id="resultBox" class="result"></div>
+</div>
+
+<script>
+    function generateRandom() {
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+        let res = 'MAG-';
+        for(let i=0; i<8; i++) res += chars.charAt(Math.floor(Math.random() * chars.length));
+        document.getElementById('keyField').value = res;
+    }
+
+    function saveAndCopy() {
+        const user = document.getElementById('userName').value;
+        const key = document.getElementById('keyField').value;
+        if(!user || !key) return alert("Preencha todos os campos!");
+
+        // Armazena no LocalStorage para o outro HTML reconhecer
+        const keys = JSON.parse(localStorage.getItem('valid_keys') || '[]');
+        keys.push({ user, key });
+        localStorage.setItem('valid_keys', JSON.stringify(keys));
+
+        const box = document.getElementById('resultBox');
+        box.style.display = 'block';
+        box.innerText = `Key Gerada: ${key}\nUsuário: ${user}`;
+        alert("Key Validada e Salva no Sistema!");
+    }
+</script>
+</body>
+</html>
